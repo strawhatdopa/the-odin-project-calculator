@@ -22,8 +22,20 @@ function divide(a, b) {
 
 }
 
-function operate() {
+function operate(a, b, c) {
 
-    // takes the expression and applies the appropriate operator function above
+    let result;
+
+    if (b === "+") {
+        result = add(a, c);
+    } else if (b === "-") {
+        result = subtract (a, c);
+    } else if (b === "*") {
+        result = multiply (a, c);
+    } else if (b === "/") {
+        result = divide (a, c);
+    }
+
+    return result;
 
 }
