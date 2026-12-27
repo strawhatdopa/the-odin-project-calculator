@@ -59,7 +59,27 @@ function expressionChecker(array) {
 
     }, 0);
 
+    console.log(amount);
+
     return amount;
+
+}
+
+function expressionHandler(event) {
+
+    currentExpression.push(event);
+
+}
+
+function calculateExpression(a) {
+
+    // Does everything basically, the hub of everything
+
+    expressionChecker(currentExpression);
+
+
+
+
 
 }
 
@@ -72,7 +92,7 @@ numButton.addEventListener("mousedown", (event) => {
 
     if(event.target.classList.contains("numberButton")) {
 
-        currentExpression.push(event.target.textContent.trim());
+        expressionHandler(event.target.textContent.trim());
 
     }
 
@@ -87,13 +107,11 @@ opeButton.addEventListener("mousedown", (event) => {
 
         if(event.target.textContent.trim() === "=") {
 
-            let amount = expressionChecker(currentExpression);
-
-            console.log(amount);
+            calculateExpression()
 
         } else {
 
-            currentExpression.push(event.target.textContent.trim());
+            expressionHandler(event.target.textContent.trim());
 
         };
 
