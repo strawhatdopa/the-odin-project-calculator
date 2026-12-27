@@ -22,6 +22,10 @@ h3 {
     color: #E0E0E0;
 }
 
+#screen {
+    color: #E0E0E0;
+}
+
 #buttonParent {
     display: flex;
     flex-direction: row;

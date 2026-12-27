@@ -39,3 +39,37 @@ function operate(a, b, c) {
     return result;
 
 }
+
+
+const numButton = document.querySelector("#numberButtonContainer");
+const opeButton = document.querySelector("#operatorButtonContainer");
+
+let arrayThing = [];
+
+
+numButton.addEventListener("mousedown", (event) => {
+
+    if(event.target.classList.contains("numberButton")) {
+
+        arrayThing.push(event.target.textContent);
+
+    }
+
+    console.log(arrayThing);
+
+});
+
+
+opeButton.addEventListener("mousedown", (event) => {
+
+    if(event.target.classList.contains("operatorButton")) {
+
+        arrayThing.push(event.target.textContent);
+
+    }
+
+    console.log(arrayThing);
+
+});
+
+
