@@ -1,3 +1,5 @@
+let currentExpression = [];
+
 function add(a, b) {
 
     return a + b;
@@ -30,7 +32,7 @@ function operate(a, b, c) {
         result = add(a, c);
     } else if (b === "-") {
         result = subtract (a, c);
-    } else if (b === "*") {
+    } else if (b === "x") {
         result = multiply (a, c);
     } else if (b === "/") {
         result = divide (a, c);
@@ -41,21 +43,40 @@ function operate(a, b, c) {
 }
 
 
+function expressionChecker(array) {
+
+    let amount = array.reduce((accumulator, value) => {
+
+        const operators = ["+", "-", "x", "/"];
+
+        if(operators.includes(value)) {
+
+            return accumulator + 1;
+
+        }
+
+        return accumulator;
+
+    }, 0);
+
+    return amount;
+
+}
+
+
 const numButton = document.querySelector("#numberButtonContainer");
 const opeButton = document.querySelector("#operatorButtonContainer");
-
-let arrayThing = [];
 
 
 numButton.addEventListener("mousedown", (event) => {
 
     if(event.target.classList.contains("numberButton")) {
 
-        arrayThing.push(event.target.textContent);
+        currentExpression.push(event.target.textContent.trim());
 
     }
 
-    console.log(arrayThing);
+    console.log(currentExpression);
 
 });
 
@@ -64,12 +85,23 @@ opeButton.addEventListener("mousedown", (event) => {
 
     if(event.target.classList.contains("operatorButton")) {
 
-        arrayThing.push(event.target.textContent);
+        if(event.target.textContent.trim() === "=") {
+
+            let amount = expressionChecker(currentExpression);
+
+            console.log(amount);
+
+        } else {
+
+            currentExpression.push(event.target.textContent.trim());
+
+        };
 
     }
 
-    console.log(arrayThing);
+    console.log(currentExpression);
 
 });
+
 
 
